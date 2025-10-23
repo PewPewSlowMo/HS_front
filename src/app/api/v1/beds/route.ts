@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { beds } from '@/lib/data';
+import { departments } from '@/lib/data';
 
 export async function GET() {
-  return NextResponse.json(beds);
+  return NextResponse.json(departments);
 }

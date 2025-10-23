@@ -1,4 +1,4 @@
-import type { Patient, Bed, Referral } from '@/lib/types';
+import type { Patient, Department, Referral } from '@/lib/types';
 import { add } from 'date-fns';
 
 export const patients: Patient[] = [
@@ -9,19 +9,51 @@ export const patients: Patient[] = [
   { id: 'p005', name: 'Андрей Васильев', dob: '1965-09-15', maskedName: 'А...й В...в' },
 ];
 
-export const beds: Bed[] = Array.from({ length: 24 }, (_, i) => {
-  const department = i < 8 ? 'Кардиология' : i < 16 ? 'Неврология' : 'Хирургия';
-  const floor = i < 8 ? 1 : i < 16 ? 2 : 3;
-  const statuses: Bed['status'][] = ['ready', 'occupied', 'reserved', 'repair'];
-  const status = statuses[i % 4];
-  return {
-    id: `B${101 + i}`,
-    department,
-    floor,
-    status,
-    patientId: status === 'occupied' ? `p00${(i % 5) + 1}` : undefined,
-  };
-});
+export const departments: Department[] = [
+  {
+    id: 'dept-cardio',
+    name: 'Кардиология',
+    wards: [
+      {
+        id: 'ward-c1',
+        name: 'Палата 101',
+        gender: 'male',
+        beds: [
+          { id: 'bed-c1-1', number: '1', status: 'occupied', patientId: 'p001' },
+          { id: 'bed-c1-2', number: '2', status: 'ready' },
+          { id: 'bed-c1-3', number: '3', status: 'repair' },
+        ],
+      },
+      {
+        id: 'ward-c2',
+        name: 'Палата 102',
+        gender: 'female',
+        beds: [
+          { id: 'bed-c2-1', number: '1', status: 'occupied', patientId: 'p002' },
+          { id: 'bed-c2-2', number: '2', status: 'ready' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dept-neuro',
+    name: 'Неврология',
+    wards: [
+      {
+        id: 'ward-n1',
+        name: 'Палата 201',
+        gender: 'mixed',
+        beds: [
+          { id: 'bed-n1-1', number: '1', status: 'ready' },
+          { id: 'bed-n1-2', number: '2', status: 'ready' },
+          { id: 'bed-n1-3', number: '3', status: 'occupied', patientId: 'p003' },
+          { id: 'bed-n1-4', number: '4', status: 'ready' },
+        ],
+      },
+    ],
+  },
+];
+
 
 export const referrals: Referral[] = [
   {

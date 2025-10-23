@@ -7,11 +7,24 @@ export type Patient = {
 
 export type Bed = {
   id: string;
-  department: string;
-  floor: number;
-  status: 'ready' | 'occupied' | 'reserved' | 'repair';
+  number: string;
+  status: 'ready' | 'occupied' | 'repair';
   patientId?: string;
 };
+
+export type Ward = {
+  id: string;
+  name: string;
+  gender: 'male' | 'female' | 'mixed';
+  beds: Bed[];
+};
+
+export type Department = {
+  id: string;
+  name: string;
+  wards: Ward[];
+};
+
 
 export type Referral = {
   id: string;

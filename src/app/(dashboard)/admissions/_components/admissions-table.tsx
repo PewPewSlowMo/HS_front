@@ -33,20 +33,25 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 
-import { referrals, patients, beds } from '@/lib/data';
+import { referrals, patients, departments } from '@/lib/data';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 
 const priorityMap = {
   high: { label: 'Высокий', variant: 'destructive' as const },
-  medium: { label: 'secondary' as const, label: 'Средний' },
+  medium: { label: 'Средний', variant: 'secondary' as const },
   low: { label: 'Низкий', variant: 'outline' as const },
 };
 
 function ManageAdmissionSheet({ patientName }: { patientName: string }) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = React.useState(false);
-  const availableBeds = beds.filter((bed) => bed.status === 'ready');
+  
+  const availableBeds = departments.flatMap(dept => 
+    dept.wards.flatMap(ward => 
+      ward.beds.filter(bed => bed.status === 'ready').map(bed => ({...bed, department: dept.name, ward: ward.name}))
+    )
+  );
 
   const handleAdmission = () => {
     setIsLoading(true);
@@ -91,7 +96,7 @@ function ManageAdmissionSheet({ patientName }: { patientName: string }) {
               <SelectContent>
                 {availableBeds.map((bed) => (
                   <SelectItem key={bed.id} value={bed.id}>
-                    {bed.id} - {bed.department}
+                    {bed.department} - {bed.ward} - Койка {bed.number}
                   </SelectItem>
                 ))}
               </SelectContent>
