@@ -50,7 +50,7 @@ export default function DashboardLayout({
           <SidebarMenu>
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
+                <Link href={item.href} passHref>
                   <SidebarMenuButton
                     isActive={pathname === item.href}
                     tooltip={item.label}
@@ -62,7 +62,7 @@ export default function DashboardLayout({
               </SidebarMenuItem>
             ))}
              <SidebarMenuItem>
-                <Link href="/queue-display" target="_blank" legacyBehavior passHref>
+                <Link href="/queue-display" target="_blank" passHref>
                   <SidebarMenuButton
                     tooltip="Публичное табло"
                   >
