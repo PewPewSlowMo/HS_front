@@ -38,28 +38,33 @@ const initialQueue = referrals
   .sort((a, b) => new Date(a.desiredDate).getTime() - new Date(b.desiredDate).getTime());
 
 export default function QueueDisplayPage() {
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState<Date | null>(null);
   const [language, setLanguage] = useState<Language>('RU');
   const [queue, setQueue] = useState(initialQueue.slice(0, 10));
   const [calledPatient, setCalledPatient] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
+
   useEffect(() => {
-    const queueInterval = setInterval(() => {
-      setCalledPatient(queue[0].id);
-      setTimeout(() => {
-         setQueue(prevQueue => {
-            const [, ...rest] = prevQueue;
-            return rest;
-         });
-         setCalledPatient(null);
-      }, 4000);
-    }, 15000);
-    return () => clearInterval(queueInterval);
+    if (queue.length > 0) {
+      const queueInterval = setInterval(() => {
+        setCalledPatient(queue[0].id);
+        setTimeout(() => {
+           setQueue(prevQueue => {
+              const [, ...rest] = prevQueue;
+              return rest;
+           });
+           setCalledPatient(null);
+        }, 4000);
+      }, 15000);
+      return () => clearInterval(queueInterval);
+    }
   }, [queue]);
 
   const t = translations[language];
@@ -70,7 +75,7 @@ export default function QueueDisplayPage() {
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-foreground">{t.title}</h1>
         <div className="flex items-center gap-4">
           <div className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-wider">
-            {time.toLocaleTimeString('ru-RU')}
+            {isClient && time ? time.toLocaleTimeString('ru-RU') : '00:00:00'}
           </div>
           <div className="flex gap-1">
             <Button
