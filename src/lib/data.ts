@@ -2,11 +2,11 @@ import type { Patient, Department, Referral } from '@/lib/types';
 import { add } from 'date-fns';
 
 export const patients: Patient[] = [
-  { id: 'p001', name: 'Александр Иванов', dob: '1985-05-20', maskedName: 'А...в И...в' },
-  { id: 'p002', name: 'Екатерина Смирнова', dob: '1992-11-12', maskedName: 'Е...а С...а' },
-  { id: 'p003', name: 'Дмитрий Кузнецов', dob: '1978-02-01', maskedName: 'Д...й К...в' },
-  { id                                  : 'p004', name: 'Ольга Попова', dob: '2001-07-30', maskedName: 'О...а П...а' },
-  { id: 'p005', name: 'Андрей Васильев', dob: '1965-09-15', maskedName: 'А...й В...в' },
+  { id: 'p001', name: 'Александр Иванов', dob: '1985-05-20', maskedName: 'А...в И...в', categories: ['ОСМС'] },
+  { id: 'p002', name: 'Екатерина Смирнова', dob: '1992-11-12', maskedName: 'Е...а С...а', categories: ['Платный'] },
+  { id: 'p003', name: 'Дмитрий Кузнецов', dob: '1978-02-01', maskedName: 'Д...й К...в', categories: ['Контингент', 'ОСМС'] },
+  { id: 'p004', name: 'Ольга Попова', dob: '2001-07-30', maskedName: 'О...а П...а', categories: ['ОСМС'] },
+  { id: 'p005', name: 'Андрей Васильев', dob: '1965-09-15', maskedName: 'А...й В...в', categories: ['Платный'] },
 ];
 
 export const departments: Department[] = [

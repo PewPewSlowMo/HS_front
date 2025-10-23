@@ -1,8 +1,11 @@
+export type PatientCategory = 'Платный' | 'ОСМС' | 'Контингент';
+
 export type Patient = {
   id: string;
   name: string;
   dob: string;
   maskedName: string;
+  categories: PatientCategory[];
 };
 
 export type Bed = {
