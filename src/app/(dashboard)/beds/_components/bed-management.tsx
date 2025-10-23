@@ -142,34 +142,34 @@ export function BedManagement() {
       <Accordion type="multiple" defaultValue={departments.map(d => d.id)} className="w-full space-y-4">
         {departments.map((department) => (
           <AccordionItem key={department.id} value={department.id} className="border-none rounded-2xl bg-card/40 overflow-hidden">
-            <AccordionTrigger className="p-4 hover:no-underline bg-card/60">
-              <div className="flex justify-between items-center w-full">
-                <h3 className="text-lg font-semibold flex items-center gap-3">
-                  <Building className="h-6 w-6 text-primary" />
-                  {department.name}
-                </h3>
-                 <div className="flex items-center gap-2 pr-4">
-                    <Button variant="outline" size="sm" onClick={(e) => e.stopPropagation()}>
-                        <Hotel className="mr-1 h-4 w-4" /> Добавить палату
-                    </Button>
-                     <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
-                                <MoreVertical className="h-4 w-4" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <DropdownMenuItem>
-                               <Edit className='mr-2'/> Редактировать
-                            </DropdownMenuItem>
-                            <DropdownMenuItem className='text-red-600 dark:text-red-500'>
-                                <Trash2 className='mr-2'/> Удалить
-                            </DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
+            <div className="flex items-center bg-card/60 p-4">
+              <AccordionTrigger className="hover:no-underline flex-1">
+                  <h3 className="text-lg font-semibold flex items-center gap-3">
+                    <Building className="h-6 w-6 text-primary" />
+                    {department.name}
+                  </h3>
+              </AccordionTrigger>
+              <div className="flex items-center gap-2 pl-4">
+                  <Button variant="outline" size="sm" onClick={(e) => e.stopPropagation()}>
+                      <Hotel className="mr-1 h-4 w-4" /> Добавить палату
+                  </Button>
+                   <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
+                              <MoreVertical className="h-4 w-4" />
+                          </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                          <DropdownMenuItem>
+                             <Edit className='mr-2'/> Редактировать
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className='text-red-600 dark:text-red-500'>
+                              <Trash2 className='mr-2'/> Удалить
+                          </DropdownMenuItem>
+                      </DropdownMenuContent>
+                  </DropdownMenu>
               </div>
-            </AccordionTrigger>
+            </div>
             <AccordionContent className="p-4 space-y-4">
               {department.wards.map((ward) => (
                 <WardCard key={ward.id} ward={ward} />
